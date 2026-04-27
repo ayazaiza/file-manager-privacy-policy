@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy – File Manager: Safe Folder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #f4f2ee;
+      --surface:   #ffffff;
+      --ink:       #1a1a1a;
+      --ink-soft:  #555550;
+      --ink-mute:  #888880;
+      --accent:    #2b5ce6;
+      --accent-lt: #eef1fd;
+      --border:    #e2e0da;
+      --radius:    14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 36px; height: 36px;
+      background: var(--accent);
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg { width: 20px; height: 20px; fill: #fff; }
+
+    .brand-name {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-name span {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-mute);
+      letter-spacing: .03em;
+    }
+
+    .header-badge {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-lt);
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: .02em;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 24px 52px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      color: var(--ink);
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--ink-mute);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta svg { width: 14px; height: 14px; opacity: .6; }
+
+    /* ── LAYOUT ── */
+    .wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    /* ── SUMMARY CARDS ── */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      transition: box-shadow .2s;
+    }
+
+    .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.06); }
+
+    .card-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      font-size: 20px;
+    }
+
+    .card-icon.green  { background: #e8f5e9; }
+    .card-icon.blue   { background: #e3f2fd; }
+    .card-icon.purple { background: #f3e5f5; }
+    .card-icon.orange { background: #fff3e0; }
+
+    .card h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    /* ── TOC ── */
+    .toc {
+      background: var(--accent-lt);
+      border: 1px solid #d0d8f8;
+      border-radius: var(--radius);
+      padding: 28px 28px 24px;
+      margin-bottom: 48px;
+    }
+
+    .toc h2 {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .toc ol {
+      padding-left: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 6px 24px;
+    }
+
+    .toc li { font-size: 14px; }
+
+    .toc a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+
+    /* ── SECTION ── */
+    .policy-section {
+      margin-bottom: 48px;
+      scroll-margin-top: 80px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-num {
+      width: 34px; height: 34px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .policy-section p {
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+
+    .policy-section p:last-child { margin-bottom: 0; }
+
+    .policy-section ul, .policy-section ol {
+      padding-left: 20px;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+
+    .policy-section li { margin-bottom: 8px; }
+
+    /* highlight box */
+    .highlight {
+      background: var(--accent-lt);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .highlight strong { color: var(--accent); }
+
+    /* data table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 20px 0;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .data-table thead {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .data-table th {
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      letter-spacing: .03em;
+    }
+
+    .data-table td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-soft);
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:nth-child(even) td { background: #fafaf8; }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .tag.no   { background: #e8f5e9; color: #2e7d32; }
+    .tag.yes  { background: #fff3e0; color: #e65100; }
+
+    /* ── CONTACT ── */
+    .contact-box {
+      background: var(--ink);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      margin-top: 48px;
+    }
+
+    .contact-box h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .contact-box p {
+      color: #aaa;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .contact-item {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .contact-item .label {
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 6px;
+    }
+
+    .contact-item .value {
+      font-size: 14px;
+      font-weight: 500;
+      color: #fff;
+      word-break: break-word;
+    }
+
+    .contact-item a { color: #7fa8ff; text-decoration: none; }
+    .contact-item a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 28px 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-mute);
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero { padding: 44px 20px 40px; }
+      .wrapper { padding: 40px 16px 60px; }
+      .contact-box { padding: 28px 20px; }
+      .toc ol { grid-template-columns: 1fr; }
+      header { padding: 0 16px; }
+    }
+
+    /* ── FADE IN ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero, .summary-grid, .toc, .policy-section {
+      animation: fadeUp .5s ease both;
+    }
+
+    .summary-grid { animation-delay: .1s; }
+    .toc          { animation-delay: .15s; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="header-brand" href="#">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>
+    </div>
+    <div class="brand-name">
+      File Manager – Safe Folder
+      <span>by onTaps</span>
+    </div>
+  </a>
+  <div class="header-badge">Privacy Policy</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Legal &amp; Transparency</p>
+  <h1>Your Privacy is Our <em>Priority</em></h1>
+  <div class="hero-meta">
+    <span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Effective: August 1, 2023
+    </span>
+    <span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Last Updated: April 27, 2026
+    </span>
+    <span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      ~5 min read
+    </span>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="wrapper">
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-grid">
+    <div class="card">
+      <div class="card-icon green">🚫</div>
+      <h3>No Data Collected</h3>
+      <p>We do not collect or transmit any personal data from your device.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon blue">📵</div>
+      <h3>No Third-Party Sharing</h3>
+      <p>Your files and information are never shared with third parties.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon purple">🔒</div>
+      <h3>On-Device Only</h3>
+      <p>All file operations happen locally on your device, always.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon orange">📧</div>
+      <h3>Always Reachable</h3>
+      <p>Questions? Email us and we'll respond within 48 hours.</p>
+    </div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <h2>Table of Contents</h2>
+    <ol>
+      <li><a href="#s1">Introduction</a></li>
+      <li><a href="#s2">Information We Collect</a></li>
+      <li><a href="#s3">How We Use Information</a></li>
+      <li><a href="#s4">File &amp; Storage Access</a></li>
+      <li><a href="#s5">Safe Folder Feature</a></li>
+      <li><a href="#s6">Third-Party Services</a></li>
+      <li><a href="#s7">Data Security</a></li>
+      <li><a href="#s8">Children's Privacy</a></li>
+      <li><a href="#s9">Your Rights</a></li>
+      <li><a href="#s10">Changes to This Policy</a></li>
+      <li><a href="#s11">Contact Us</a></li>
+    </ol>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="policy-section" id="s1">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2>Introduction</h2>
+    </div>
+    <p>Welcome to <strong>File Manager – Safe Folder</strong> ("the App"), developed and maintained by <strong>onTaps</strong> ("we", "us", or "our"). This Privacy Policy explains how we handle information when you use our application on your Android device.</p>
+    <p>We are committed to being transparent about our practices. This document describes what data we access, why we access it, and how we protect your privacy. By installing or using the App, you agree to the terms described in this Privacy Policy.</p>
+    <div class="highlight">
+      <strong>The short version:</strong> File Manager – Safe Folder is a local, on-device application. We do not collect, store on our servers, or sell any of your personal information.
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="policy-section" id="s2">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2>Information We Collect</h2>
+    </div>
+    <p>The App operates primarily offline and locally on your device. Below is a complete breakdown of data access:</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Data Type</th>
+          <th>Accessed?</th>
+          <th>Stored on Servers?</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Files &amp; Folders</td>
+          <td><span class="tag yes">Yes</span></td>
+          <td><span class="tag no">No</span></td>
+          <td>Core file management functionality</td>
+        </tr>
+        <tr>
+          <td>Device Storage</td>
+          <td><span class="tag yes">Yes</span></td>
+          <td><span class="tag no">No</span></td>
+          <td>Browse, copy, move, delete files</td>
+        </tr>
+        <tr>
+          <td>SD Card</td>
+          <td><span class="tag yes">Yes</span></td>
+          <td><span class="tag no">No</span></td>
+          <td>Manage files on external storage</td>
+        </tr>
+        <tr>
+          <td>Installed Apps List</td>
+          <td><span class="tag yes">Yes</span></td>
+          <td><span class="tag no">No</span></td>
+          <td>App Manager feature only</td>
+        </tr>
+        <tr>
+          <td>Name / Email / Location</td>
+          <td><span class="tag no">No</span></td>
+          <td><span class="tag no">No</span></td>
+          <td>Not collected at all</td>
+        </tr>
+        <tr>
+          <td>Contacts / Messages</td>
+          <td><span class="tag no">No</span></td>
+          <td><span class="tag no">No</span></td>
+          <td>Not collected at all</td>
+        </tr>
+        <tr>
+          <td>Camera / Microphone</td>
+          <td><span class="tag no">No</span></td>
+          <td><span class="tag no">No</span></td>
+          <td>Not accessed</td>
+        </tr>
+        <tr>
+          <td>Usage / Crash Analytics</td>
+          <td><span class="tag yes">Yes</span></td>
+          <td><span class="tag yes">Yes*</span></td>
+          <td>App stability improvement only</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px; color: var(--ink-mute);">* Anonymous crash reports may be collected through Google Play Services to help us fix bugs. This data contains no personally identifiable information.</p>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="policy-section" id="s3">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2>How We Use Information</h2>
+    </div>
+    <p>Any information accessed by the App is used solely for the following purposes:</p>
+    <ul>
+      <li><strong>Providing core features</strong> – browsing, organizing, copying, moving, deleting, and searching files on your device.</li>
+      <li><strong>Safe Folder</strong> – protecting files you choose to lock with a password or PIN. This vault is stored entirely on your device.</li>
+      <li><strong>Recycle Bin</strong> – temporarily holding deleted files so you can restore them. All data stays on your device.</li>
+      <li><strong>Media playback</strong> – playing audio and video files you open within the App.</li>
+      <li><strong>Compression &amp; extraction</strong> – creating and opening ZIP/RAR archives on your device.</li>
+      <li><strong>App Manager</strong> – displaying installed apps so you can view or uninstall them.</li>
+      <li><strong>Improving the App</strong> – anonymous crash data helps us identify and fix technical issues.</li>
+    </ul>
+    <p>We do <strong>not</strong> use any information for advertising targeting, user profiling, or any commercial purpose beyond improving the App itself.</p>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="policy-section" id="s4">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <h2>File &amp; Storage Access</h2>
+    </div>
+    <p>File Manager – Safe Folder requires permission to read and write to your device's storage. This is fundamental to how a file manager works. Specifically, the App requires:</p>
+    <ul>
+      <li><strong>READ_EXTERNAL_STORAGE / WRITE_EXTERNAL_STORAGE</strong> – to browse, copy, move, rename, and delete files.</li>
+      <li><strong>MANAGE_EXTERNAL_STORAGE</strong> (Android 11+) – to perform full file management operations as required by Android's scoped storage model.</li>
+      <li><strong>READ_MEDIA_IMAGES / READ_MEDIA_VIDEO / READ_MEDIA_AUDIO</strong> (Android 13+) – to display and manage media files.</li>
+    </ul>
+    <div class="highlight">
+      All file access happens <strong>entirely on your device</strong>. Your files are never uploaded to any server or transmitted over the internet by our App.
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="policy-section" id="s5">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <h2>Safe Folder Feature</h2>
+    </div>
+    <p>The <strong>Safe Folder</strong> is a password-protected private vault within the App that allows you to store sensitive photos, videos, and documents securely.</p>
+    <ul>
+      <li>All files placed in the Safe Folder are stored <strong>locally on your device only</strong>.</li>
+      <li>The Safe Folder is protected by a password or PIN that <strong>only you set and know</strong>. We do not have access to your password.</li>
+      <li>If you forget your Safe Folder password, we are <strong>unable to recover it</strong> for you, as it is not transmitted or stored on our servers.</li>
+      <li>Files inside the Safe Folder are <strong>never backed up to the cloud</strong> by our App.</li>
+    </ul>
+    <p>We strongly recommend remembering your Safe Folder password or storing it in a secure password manager.</p>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="policy-section" id="s6">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <h2>Third-Party Services</h2>
+    </div>
+    <p>The App may integrate with or use the following third-party services. Each operates under its own privacy policy:</p>
+    <ul>
+      <li><strong>Google AdMob</strong> – used to display advertisements within the App. AdMob may collect anonymous device identifiers for ad serving purposes. You can opt out via your device's ad settings. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy →</a></li>
+      <li><strong>Google Play Services</strong> – used for in-app updates, crash reporting, and billing. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy →</a></li>
+      <li><strong>Firebase Crashlytics</strong> – anonymous crash and performance data to help us improve app stability. No personally identifiable information is included. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy Policy →</a></li>
+    </ul>
+    <p>We do not share your files, file names, or personal information with any of these third parties.</p>
+  </div>
+
+  <!-- SECTION 7 -->
+  <div class="policy-section" id="s7">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <h2>Data Security</h2>
+    </div>
+    <p>We take the security of your data seriously. Our security measures include:</p>
+    <ul>
+      <li>All file operations are performed <strong>locally on-device</strong> — no cloud transmission by our App.</li>
+      <li>The Safe Folder uses <strong>password protection</strong> to restrict unauthorized access.</li>
+      <li>Any data transmitted to third-party analytics services (crash reports) is done over <strong>encrypted HTTPS connections</strong>.</li>
+      <li>We do not maintain any servers that store your files or personal data.</li>
+    </ul>
+    <p>While we take all reasonable precautions, no method of storage or transmission is 100% secure. We encourage you to use a strong password for your Safe Folder and to keep your device secure.</p>
+  </div>
+
+  <!-- SECTION 8 -->
+  <div class="policy-section" id="s8">
+    <div class="section-header">
+      <div class="section-num">8</div>
+      <h2>Children's Privacy</h2>
+    </div>
+    <p>File Manager – Safe Folder is rated for users aged <strong>3 and above</strong> on the Google Play Store. The App does not knowingly collect any personal information from children under the age of 13.</p>
+    <p>Since our App does not collect personal information from any user, it is safe for use by children under parental supervision. Parents and guardians should be aware of the Safe Folder feature and ensure appropriate use.</p>
+    <p>If you believe your child has provided us with personal information, please contact us immediately at <a href="mailto:videoplayerappsbusiness@gmail.com">videoplayerappsbusiness@gmail.com</a> and we will take prompt action.</p>
+  </div>
+
+  <!-- SECTION 9 -->
+  <div class="policy-section" id="s9">
+    <div class="section-header">
+      <div class="section-num">9</div>
+      <h2>Your Rights</h2>
+    </div>
+    <p>Since the App does not collect or store personal data on our servers, most traditional data rights (access, erasure, portability) are managed entirely on your device. You have full control:</p>
+    <ul>
+      <li><strong>Right to Access</strong> – All your files are on your device and accessible at any time.</li>
+      <li><strong>Right to Deletion</strong> – You can delete any files through the App or uninstall the App entirely to remove all App data.</li>
+      <li><strong>Right to Opt Out of Ads</strong> – You can opt out of personalized advertising through your Android device settings under Google → Ads.</li>
+      <li><strong>Right to Contact Us</strong> – You may contact us at any time with questions or concerns about your privacy.</li>
+    </ul>
+    <p>If you are located in the European Union (EU), you may have additional rights under the General Data Protection Regulation (GDPR). If you are in California, you may have rights under the California Consumer Privacy Act (CCPA). Please contact us for any region-specific requests.</p>
+  </div>
+
+  <!-- SECTION 10 -->
+  <div class="policy-section" id="s10">
+    <div class="section-header">
+      <div class="section-num">10</div>
+      <h2>Changes to This Policy</h2>
+    </div>
+    <p>We may update this Privacy Policy from time to time to reflect changes in our practices, features, or legal requirements. When we make significant changes, we will:</p>
+    <ul>
+      <li>Update the <strong>"Last Updated"</strong> date at the top of this page.</li>
+      <li>Notify users through an <strong>in-app notification</strong> or update description on the Google Play Store.</li>
+    </ul>
+    <p>We encourage you to review this Privacy Policy periodically. Continued use of the App after changes are posted constitutes your acceptance of the updated policy.</p>
+    <p>Previous versions of this policy are available upon request by emailing us at <a href="mailto:videoplayerappsbusiness@gmail.com">videoplayerappsbusiness@gmail.com</a>.</p>
+  </div>
+
+  <!-- SECTION 11 + CONTACT -->
+  <div class="policy-section" id="s11">
+    <div class="section-header">
+      <div class="section-num">11</div>
+      <h2>Contact Us</h2>
+    </div>
+    <p>If you have any questions, concerns, or requests regarding this Privacy Policy or the App's data practices, please do not hesitate to reach out. We aim to respond to all inquiries within <strong>48 hours</strong>.</p>
+  </div>
+
+  <div class="contact-box">
+    <h2>Get in Touch</h2>
+    <p>We're here to help with any privacy-related questions.</p>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="label">Developer</div>
+        <div class="value">Shaik Riyaz Basha</div>
+      </div>
+      <div class="contact-item">
+        <div class="label">Company</div>
+        <div class="value">onTaps</div>
+      </div>
+      <div class="contact-item">
+        <div class="label">Support Email</div>
+        <div class="value"><a href="mailto:videoplayerappsbusiness@gmail.com">videoplayerappsbusiness@gmail.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="label">App on Play Store</div>
+        <div class="value"><a href="https://play.google.com/store/apps/details?id=com.filemanager.managefile.fileexplorer.smartfiles" target="_blank" rel="noopener">View App →</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="label">Address</div>
+        <div class="value">DNO-32-26-85/8/1, MSR Street,<br>Maruthi Nagar, Vijayawada,<br>Andhra Pradesh 520004, India</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /wrapper -->
+
+<footer>
+  <p>© 2026 onTaps · <strong>File Manager – Safe Folder</strong> · All rights reserved.</p>
+  <p style="margin-top:6px;"><a href="mailto:videoplayerappsbusiness@gmail.com">Contact Us</a> &nbsp;·&nbsp; <a href="https://play.google.com/store/apps/details?id=com.filemanager.managefile.fileexplorer.smartfiles" target="_blank" rel="noopener">Google Play</a></p>
+</footer>
+
+</body>
+</html>
